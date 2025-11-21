@@ -1,0 +1,101 @@
+
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Menú Animado</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: whitesmoke;
+            padding: 40px;
+        }
+
+        #menu-titulo {
+            background-color: steelblue;
+            color: white;
+            padding: 15px;
+            width: 200px;
+            text-align: center;
+            cursor: pointer;
+            border-radius: 6px;
+        }
+
+        #menu-lista {
+            overflow: hidden;
+            height: 0px;
+            background-color: lightblue;
+            width: 200px;
+            border-radius: 6px;
+            transition: height 0.4s ease;
+            margin-top: 5px;
+        }
+
+        #menu-lista ul {
+            list-style: none;
+            padding: 10px;
+            margin: 0;
+        }
+
+        #menu-lista li {
+            padding: 8px 0;
+            border-bottom: 1px solid darkblue;
+            cursor: pointer;
+            text-transform: lowercase;    
+        }
+
+        #menu-lista li:last-child {
+            border-bottom: none;
+        }
+
+       
+        .seleccionado {
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="menu-titulo">Menú</div>
+
+    <div id="menu-lista">
+        <ul>
+            <li>inicio</li>
+            <li>productos</li>
+            <li>servicios</li>
+            <li>contactos</li>
+        </ul>
+    </div>
+
+    <script>
+        const titulo = document.getElementById("menu-titulo");
+        const lista = document.getElementById("menu-lista");
+        const items = document.querySelectorAll("#menu-lista li");
+
+       
+        titulo.addEventListener("click", () => {
+            if (!lista.classList.contains("abierto")) {
+                lista.style.height = lista.scrollHeight + "px";
+                lista.classList.add("abierto");
+            } else {
+                lista.style.height = "0px";
+                lista.classList.remove("abierto");
+            }
+        });
+
+        
+        items.forEach(item => {
+            item.addEventListener("click", () => {
+                
+               
+                items.forEach(i => i.classList.remove("seleccionado"));
+                
+              
+                item.classList.add("seleccionado");
+            });
+        });
+    </script>
+
+</body>
+</html>
